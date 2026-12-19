@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this project, cite it."
+type: software
+title: "{{PROJECT_NAME}}"
+version: 0.1.0
+date-released: {{DATE}}
+license: MIT
+authors:
+  - alias: beici-dev
+    name: "beici-dev"
