@@ -1,5 +1,7 @@
 # geochem-project-template
 
+[![CI](https://github.com/beici-dev/geochem-project-template/actions/workflows/ci.yml/badge.svg)](https://github.com/beici-dev/geochem-project-template/actions/workflows/ci.yml)
+
 > 一键生成一个地球化学项目：目录、数据字典、工作日志、决定记录、Makefile、CI，以及两条规则。
 
 ## 为什么
