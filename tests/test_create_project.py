@@ -44,6 +44,13 @@ class CreateTest(unittest.TestCase):
         r = run()
         self.assertEqual(r.returncode, 2)
 
+    def test_rejects_unsafe_name(self):
+        for name in ("../escape", "a/b", "..", ".hidden"):
+            with self.subTest(name=name):
+                r = run(name)
+                self.assertEqual(r.returncode, 2)
+                self.assertIn("项目名不合法", r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

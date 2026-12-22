@@ -8,6 +8,8 @@
 """
 from __future__ import annotations
 
+import re
+import shutil
 import sys
 from datetime import date
 from pathlib import Path
@@ -21,7 +23,14 @@ def main(argv: list[str]) -> int:
         print(__doc__.strip(), file=sys.stderr)
         return 2
     name = argv[0]
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name) or ".." in name:
+        print(f"项目名不合法：{name!r}（仅允许字母、数字、点、下划线、连字符，且不以点开头）",
+              file=sys.stderr)
+        return 2
     target = Path(argv[1] if len(argv) > 1 else name).expanduser().resolve()
+    if target == HERE or target == TEMPLATE or TEMPLATE in target.parents:
+        print(f"目标目录不能位于模板目录内：{target}", file=sys.stderr)
+        return 2
     if target.exists() and any(target.iterdir()):
         print(f"目标目录非空：{target}", file=sys.stderr)
         return 2
@@ -44,7 +53,12 @@ def main(argv: list[str]) -> int:
         if src.name == ".gitkeep":
             dst.touch()
             continue
-        text = src.read_text(encoding="utf-8")
+        raw = src.read_bytes()
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            shutil.copyfile(src, dst)
+            continue
         for key, value in subs.items():
             text = text.replace(key, value)
         dst.write_text(text, encoding="utf-8")
