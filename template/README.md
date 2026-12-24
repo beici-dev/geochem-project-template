@@ -23,7 +23,7 @@ make figures
 data/raw/          原始数据（只读，不进 Git）
 data/processed/    处理后的数据
 code/              分析代码
-notebooks/         探索性笔记本
+notebooks/         探索性分析记录
 results/tables/    结果表
 results/figures/   图件（由 make figures 重画）
 docs/log.md        工作日志
